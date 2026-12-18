@@ -19,18 +19,22 @@
 
 ## 2. UI Design
 
-**Number of Screens:** 2
+**Number of Screens:** 3
 
-### Screen 1 - Dashboard
+### Screen 1 - Welcome
+Entry screen that introduces the application and provides access to the task dashboard
+
+### Screen 2 - Dashboard
 Main interface for viewing and managing all tasks
 
-### Screen 2 - Add/Edit Task
-Form for creating new tasks or editing existing ones
+### Screen 3 - Add Task
+Form for creating new tasks
 
 ---
 
 ## 3. Database Design
-*(To be detailed)*
+
+![TaskManager Database Diagram](./dbdiagram.png)
 
 ---
 
