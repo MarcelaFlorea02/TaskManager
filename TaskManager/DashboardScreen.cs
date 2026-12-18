@@ -72,5 +72,14 @@ namespace TaskManager
 
             }
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            DataTable tasks = (DataTable)dataGridView1.DataSource;
+            DataTable categories = (DataTable)((DataGridViewComboBoxColumn)dataGridView1.Columns["CategoryId"]).DataSource;
+
+            using AddScreen addForm = new AddScreen(ConnectionString, categories, tasks);
+            addForm.ShowDialog(this);
+        }
     }
 }
