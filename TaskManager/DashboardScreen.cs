@@ -1,8 +1,10 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Text;
 using System.Windows.Forms;
 
@@ -10,9 +12,65 @@ namespace TaskManager
 {
     public partial class DashboardScreen : Form
     {
+        private const string ConnectionString = "Server=;Database=;Trusted_Connection=true;TrustServerCertificate=true;";
         public DashboardScreen()
         {
             InitializeComponent();
+        }
+
+        private void DashboardScreen_Load(object sender, EventArgs e)
+        {
+            LoadTasks();
+        }
+
+        private void LoadTasks()
+        {
+            using (SqlConnection connection = new SqlConnection(ConnectionString))
+            {
+                //create a virtual table from the database
+                DataTable dtCategories = new DataTable();
+                //define the sql script
+                SqlDataAdapter da = new SqlDataAdapter("select Id, Name from Categories order by Name", connection);
+                //fill the data table with data from database
+                da.Fill(dtCategories);
+
+                DataTable dtTasks = new DataTable();
+                SqlDataAdapter dat = new SqlDataAdapter("select Id, Title, Description, CategoryId, DueDate, IsCompleted from Tasks order by IsCompleted,DueDate", connection);
+                dat.Fill(dtTasks);
+
+                //building the grid columns 
+                if (dataGridView1.Columns.Count == 0)
+                {
+                    dataGridView1.AutoGenerateColumns = false;
+                    dataGridView1.AllowUserToAddRows = false;
+                    dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+                    dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "Id", DataPropertyName = "Id", Visible = false });
+                    dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "Title", DataPropertyName = "Title", HeaderText = "Title" });
+                    dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "Description", DataPropertyName = "Description", HeaderText = "Description" });
+
+                    dataGridView1.Columns.Add(new DataGridViewComboBoxColumn()
+                    {
+                        Name = "CategoryId",
+                        HeaderText = "Category",
+                        DataPropertyName = "CategoryId",
+                        DisplayMember = "Name",
+                        ValueMember = "Id",
+                        DataSource = dtCategories
+                    });
+
+                    var dueDate = new DataGridViewTextBoxColumn() { Name = "DueDate", HeaderText = "DueDate (dd/MM/yyyy)", DataPropertyName = "DueDate" };
+                    dueDate.DefaultCellStyle.Format = "dd/MM/yyyy";
+                    dueDate.DefaultCellStyle.FormatProvider = CultureInfo.InvariantCulture;
+
+                    dataGridView1.Columns.Add(dueDate);
+
+                    dataGridView1.Columns.Add(new DataGridViewCheckBoxColumn { Name = "IsCompleted", HeaderText = "Done", DataPropertyName = "IsCompleted" });
+
+                }
+                dataGridView1.DataSource = dtTasks;
+
+            }
         }
     }
 }

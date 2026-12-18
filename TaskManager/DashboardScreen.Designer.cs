@@ -116,6 +116,7 @@
             Controls.Add(dataGridView1);
             Name = "DashboardScreen";
             Text = "Task Manager - Dashboard Screen";
+            Load += DashboardScreen_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
