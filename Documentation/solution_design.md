@@ -39,7 +39,14 @@ Form for creating new tasks
 ---
 
 ## 4. Backend Design
-*(To be detailed)*
+
+### Local database configuration
+
+1. Use `DatabaseScripts.sql` to create the database; select the new `TaskManager` database before running the remaining table and seed statements.
+2. Copy `TaskManager\appsettings.example.json` to `TaskManager\appsettings.local.json` and set `ConnectionString` for your SQL Server instance. Escape backslashes as `\\` in JSON.
+3. Build and run the application. The local file is copied to the build output and read from the application directory. Restart the application after changing it.
+
+`appsettings.local.json` is ignored by Git. It is also copied to publish output, so treat published files as sensitive and configure the target environment appropriately. Never commit credentials.
 
 ---
 

@@ -12,7 +12,8 @@ namespace TaskManager
 {
     public partial class DashboardScreen : Form
     {
-        private const string ConnectionString = "Server=;Database=;Trusted_Connection=true;TrustServerCertificate=true;";
+        private static string ConnectionString => Program.ConnectionString;
+
         public DashboardScreen()
         {
             InitializeComponent();
